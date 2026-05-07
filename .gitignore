@@ -1,0 +1,21 @@
+.DS_Store
+*.tmp
+*.swp
+*~
+
+# local tooling / caches
+.cache/
+.config/
+.home/
+.local/
+.pnpm/
+.pnpm-store/
+
+# node
+**/node_modules/
+**/dist/
+**/.vercel/
+
+# env
+.env
+.env.*

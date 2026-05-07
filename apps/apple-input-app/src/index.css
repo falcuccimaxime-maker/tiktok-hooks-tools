@@ -1,0 +1,243 @@
+:root {
+  --bg: #f5f5f7;
+  --card: rgba(255, 255, 255, 0.86);
+  --text: #1d1d1f;
+  --muted: rgba(29, 29, 31, 0.62);
+  --border: rgba(0, 0, 0, 0.1);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.12);
+  --shadow2: 0 10px 26px rgba(0, 0, 0, 0.08);
+  --ring: rgba(0, 122, 255, 0.45);
+  --ring2: rgba(0, 122, 255, 0.18);
+  --button: #1d1d1f;
+  --buttonText: #ffffff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+    system-ui, ui-sans-serif, 'Segoe UI', Roboto, Helvetica, Arial,
+    'Apple Color Emoji', 'Segoe UI Emoji';
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+.page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 28px 18px;
+}
+
+.card {
+  width: min(560px, 100%);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow2);
+  backdrop-filter: blur(18px) saturate(1.15);
+}
+
+.header {
+  margin-bottom: 18px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.form {
+  margin: 0 0 18px;
+}
+
+.label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.input {
+  height: 44px;
+  border-radius: 14px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  transition: box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.input::placeholder {
+  color: rgba(29, 29, 31, 0.36);
+}
+
+.input:focus-visible {
+  border-color: rgba(0, 122, 255, 0.55);
+  box-shadow: 0 0 0 6px var(--ring2), 0 0 0 2px var(--ring);
+}
+
+.button {
+  height: 44px;
+  border-radius: 14px;
+  padding: 0 14px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: var(--button);
+  color: var(--buttonText);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 140ms ease, filter 140ms ease, opacity 140ms ease;
+}
+
+.button:hover:enabled {
+  filter: brightness(1.07);
+}
+
+.button:active:enabled {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 6px var(--ring2), 0 0 0 2px var(--ring);
+}
+
+.hint {
+  margin: 10px 2px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.output {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding-top: 16px;
+}
+
+.outputHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.outputTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  color: rgba(29, 29, 31, 0.72);
+}
+
+.kv {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.kvRow {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.kvRow dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.kvRow dd {
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0b0c;
+    --card: rgba(22, 22, 24, 0.86);
+    --text: #f5f5f7;
+    --muted: rgba(245, 245, 247, 0.62);
+    --border: rgba(255, 255, 255, 0.12);
+    --button: #f5f5f7;
+    --buttonText: #0b0b0c;
+  }
+
+  .input {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .pill {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .output {
+    border-top-color: rgba(255, 255, 255, 0.08);
+  }
+}
